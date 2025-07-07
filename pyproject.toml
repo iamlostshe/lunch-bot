@@ -5,5 +5,17 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "aiogram>=3.21.0",
+    "aiogram==3.21.0",
+    "loguru==0.7.3",
+    "pydantic-settings==2.10.1",
+]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    # Ошибки связанные с кирилицей
+    "RUF001", "RUF002", "RUF003",
+
+    # TODO
+    "TD003", "FIX002",
 ]
