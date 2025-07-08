@@ -8,6 +8,7 @@ from loguru import logger
 
 from lunch_bot.config import config
 from lunch_bot.handlers import routers
+from lunch_bot.utils import check_dbs
 
 # Инциализируем диспетчер
 dp = Dispatcher()
@@ -35,6 +36,12 @@ async def catch_errors(event: ErrorEvent) -> None:
 
 async def main() -> None:
     """Основная функция для запуска бота."""
+    # Подключаем файл для сбора логов
+    logger.add("lunch_bot.log")
+
+    # Проверяем наличае бд
+    check_dbs()
+
     # Инициализируем бота
     bot = Bot(
         token=config.bot_token, default=DefaultBotProperties(parse_mode=ParseMode.HTML),
